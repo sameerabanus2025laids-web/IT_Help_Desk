@@ -1,0 +1,21 @@
+
+PRINTER TROUBLESHOOTING
+
+Problem: Printer is not printing.
+
+1. Check printer power.
+2. Check paper availability.
+3. Check ink or toner level.
+4. Check USB or wireless connection.
+5. Select the correct printer.
+6. Clear stuck print jobs.
+7. Restart the printer.
+8. Contact IT support.
+
+Problem: Printer is offline.
+
+1. Check printer power.
+2. Check network connectivity.
+3. Verify printer connection.
+4. Restart the printer.
+5. Contact IT support.

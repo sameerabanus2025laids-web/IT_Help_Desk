@@ -1,0 +1,20 @@
+
+WIFI TROUBLESHOOTING
+
+Problem: Wi-Fi is not connecting.
+
+1. Check whether Wi-Fi is enabled.
+2. Disable airplane mode.
+3. Restart the Wi-Fi router.
+4. Forget the saved Wi-Fi network.
+5. Connect again using the correct password.
+6. Restart the computer.
+7. Contact IT support if the issue continues.
+
+Problem: Wi-Fi connected but no internet.
+
+1. Check whether other devices have internet access.
+2. Restart the router.
+3. Check network cable connections.
+4. Restart the computer.
+5. Contact the network administrator.

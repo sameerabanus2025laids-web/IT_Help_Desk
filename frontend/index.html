@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Helpdesk Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div>
+                <h2>IT HELP</h2>
+                <span>SUPPORT CENTER</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <button class="nav-btn active" onclick="showPage('dashboard', this)">
+            <span>◈</span> Dashboard
+        </button>
+
+        <button class="nav-btn" onclick="showPage('create', this)">
+            <span>＋</span> Create Ticket
+        </button>
+
+        <button class="nav-btn" onclick="showPage('tickets', this)">
+            <span>▤</span> Manage Tickets
+        </button>
+
+        <button class="nav-btn" onclick="showPage('assistant', this)">
+            <span>✧</span> AI Assistant
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="online-dot"></div>
+            <div>
+                <strong>System Online</strong>
+                <small>Helpdesk services active</small>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="top-label">WELCOME TO YOUR WORKSPACE</p>
+                <h1 id="pageHeading">Dashboard</h1>
+            </div>
+            <div class="profile">
+                <div class="profile-icon">IT</div>
+                <div>
+                    <strong>Helpdesk Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboard" class="page active">
+            <div class="welcome-banner">
+                <div>
+                    <span class="pink-tag">✦ YOUR SUPPORT SPACE</span>
+                    <h2>Everything under control.</h2>
+                    <p>Monitor tickets and manage technical issues from one place.</p>
+                    <button onclick="showPage('create')">
+                        + Create New Ticket
+                    </button>
+                </div>
+                <div class="hero-decoration">✧</div>
+            </div>
+
+            <h2 class="section-heading">Ticket Overview</h2>
+
+            <div class="stats">
+                <div class="card">
+                    <div class="card-icon">▤</div>
+                    <p>Total Tickets</p>
+                    <h2 id="total">0</h2>
+                    <small>All support requests</small>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">◷</div>
+                    <p>Open Tickets</p>
+                    <h2 id="open">0</h2>
+                    <small>Waiting for support</small>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <p>In Progress</p>
+                    <h2 id="progress">0</h2>
+                    <small>Currently being handled</small>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">✓</div>
+                    <p>Resolved</p>
+                    <h2 id="resolved">0</h2>
+                    <small>Successfully completed</small>
+                </div>
+            </div>
+
+            <div class="quick-panel">
+                <h2>Quick Access</h2>
+                <div class="quick-actions">
+                    <button onclick="showPage('create')">＋ New Ticket</button>
+                    <button onclick="showPage('tickets')">▤ View Tickets</button>
+                    <button onclick="showPage('assistant')">✧ Ask AI Assistant</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CREATE TICKET PAGE -->
+        <section id="create" class="page">
+            <div class="page-intro">
+                <span class="pink-tag">NEW REQUEST</span>
+                <h2>What can we help you with?</h2>
+                <p>Submit your technical issue and our support team will take care of it.</p>
+            </div>
+
+            <div class="form-card">
+                <form id="ticketForm">
+
+                    <label>Issue Title</label>
+                    <input id="title" required
+                        placeholder="Example: Wi-Fi not connecting">
+
+                    <label>Category</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option>Network</option>
+                        <option>Hardware</option>
+                        <option>Software</option>
+                        <option>Printer</option>
+                        <option>Account</option>
+                        <option>Other</option>
+                    </select>
+
+                    <div class="auto-priority">
+                        <span>✧</span>
+                        <div>
+                            <strong>Automatic Priority Detection</strong>
+                            <p>Our system determines ticket priority from your issue.</p>
+                        </div>
+                    </div>
+
+                    <label>Description</label>
+                    <textarea id="description" required
+                        placeholder="Describe your technical issue in detail..."></textarea>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Ticket →
+                    </button>
+
+                </form>
+                <p id="message"></p>
+            </div>
+        </section>
+
+        <!-- MANAGE TICKETS PAGE -->
+        <section id="tickets" class="page">
+            <div class="page-intro">
+                <span class="pink-tag">TICKET MANAGEMENT</span>
+                <h2>All Support Tickets</h2>
+                <p>View, assign and track your support requests.</p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Issue</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Assigned To</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticketTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- AI ASSISTANT PAGE -->
+        <section id="assistant" class="page">
+            <div class="page-intro">
+                <span class="pink-tag">✧ AI POWERED SUPPORT</span>
+                <h2>Your personal IT assistant.</h2>
+                <p>Describe your technical problem and get guided troubleshooting steps.</p>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="ai-avatar">✧</div>
+                    <div>
+                        <strong>Helpdesk AI</strong>
+                        <p><span class="online-dot"></span> Online and ready to help</p>
+                    </div>
+                </div>
+
+                <div id="chatMessages" class="chat-box">
+                    <p class="bot">Hello! I'm your IT Helpdesk Assistant. Tell me about your technical issue and I'll help you troubleshoot it.</p>
+                </div>
+
+                <form id="chatForm" class="chat-form">
+                    <input id="question"
+                        placeholder="Ask your technical question..." required>
+                    <button type="submit">Ask AI ↗</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

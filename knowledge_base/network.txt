@@ -1,0 +1,19 @@
+
+NETWORK TROUBLESHOOTING
+
+Problem: Computer has no internet.
+
+1. Check network cable connection.
+2. Check whether Wi-Fi is enabled.
+3. Restart the router.
+4. Restart the computer.
+5. Check other devices.
+6. Contact network administrator.
+
+Problem: Network connection is slow.
+
+1. Check internet speed.
+2. Disconnect unnecessary devices.
+3. Restart the router.
+4. Close unnecessary background applications.
+5. Contact network support.
